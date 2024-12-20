@@ -91,11 +91,13 @@ public class PeopleExpenseRepository : IPeopleExpense
         try
         {
             using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-            var querySelect = "SELECT * FROM PeopleExpense";
-            var peopleExpenses = connection.Query<PeopleExpense>(querySelect);
+            var querySelect = @"SELECT pe.*, epe.ExpenseId, epe.Sum FROM PeopleExpense pe
+                            INNER JOIN ExpensePeopleExpense epe on epe.PeopleExpenseId = pe.Id";
+            var peopleExpenses = connection.Query<TempExpensePeopleExpense>(querySelect);
             _logger.LogDebug("Полученные объекты: {json}",
             JsonConvert.SerializeObject(peopleExpenses));
-            return peopleExpenses;
+            return peopleExpenses.GroupBy(x => x.Id, y => y, (key, value) => PeopleExpense.CreateOperation(value.First(),
+                value.Select(z => ExpensePeopleExpense.CreateElement(0, z.ExpenseId, z.Sum)))).ToList();
         }
         catch (Exception ex)
         {

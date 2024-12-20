@@ -1,91 +1,120 @@
-п»їusing System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using ProjectFamilyBudget.Forms;
 using Unity;
 
-namespace ProjectFamilyBudget;
-
-
-    public partial class FormFamilyBudget : Form
+namespace ProjectFamilyBudget
 {
-    private readonly IUnityContainer _container;
-    public FormFamilyBudget(IUnityContainer container)
+    public partial class FormFamilyBudget : Form
     {
-        InitializeComponent();
-        _container = container ??
-            throw new ArgumentNullException(nameof(container));
-    }
+        private readonly IUnityContainer _container;
+        public FormFamilyBudget(IUnityContainer container)
+        {
+            InitializeComponent();
+            _container = container ??
+                throw new ArgumentNullException(nameof(container));
+        }
 
-    private void PeopleToolStripMenuItem_Click(object sender, EventArgs e)
-    {
-        try
+        private void PeopleToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _container.Resolve<FormPeoples>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormPeoples>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "РћС€РёР±РєР° РїСЂРё Р·Р°РіСЂСѓР·РєРµ",
-            MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
 
-    private void IncomeToolStripMenuItem_Click(object sender, EventArgs e)
-    {
-        try
+        private void IncomeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _container.Resolve<FormIncomes>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormIncomes>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "РћС€РёР±РєР° РїСЂРё Р·Р°РіСЂСѓР·РєРµ",
-            MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
 
-    private void ExpenseToolStripMenuItem_Click(object sender, EventArgs e)
-    {
-        try
+        private void ExpenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _container.Resolve<FormExpenses>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormExpenses>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "РћС€РёР±РєР° РїСЂРё Р·Р°РіСЂСѓР·РєРµ",
-            MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
 
-    private void PeopleIncomeToolStripMenuItem_Click(object sender, EventArgs e)
-    {
-        try
+        private void PeopleIncomeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _container.Resolve<FormPeopleIncomes>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormPeopleIncomes>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-        catch (Exception ex)
-        {
-            MessageBox.Show(ex.Message, "РћС€РёР±РєР° РїСЂРё Р·Р°РіСЂСѓР·РєРµ",
-            MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
-    }
 
-    private void PeopleExpenseToolStripMenuItem_Click(object sender, EventArgs e)
-    {
-        try
+        private void PeopleExpenseToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            _container.Resolve<FormPeopleExpenses>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormPeopleExpenses>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
-        catch (Exception ex)
+
+        private void DirectoryReportToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show(ex.Message, "РћС€РёР±РєР° РїСЂРё Р·Р°РіСЂСѓР·РєРµ",
-            MessageBoxButtons.OK, MessageBoxIcon.Error);
+            try
+            {
+                _container.Resolve<FormDirectoryReport>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void MoneyReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<FormMoneyReport>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ExpensePeopleReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<FormExpenseReport>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
-

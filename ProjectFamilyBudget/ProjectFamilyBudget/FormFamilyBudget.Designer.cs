@@ -1,24 +1,24 @@
 ﻿namespace ProjectFamilyBudget
 {
     partial class FormFamilyBudget
-{
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
-    private System.ComponentModel.IContainer components = null;
-
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-    protected override void Dispose(bool disposing)
     {
-        if (disposing && (components != null))
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
         {
-            components.Dispose();
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
         }
-        base.Dispose(disposing);
-    }
 
         #region Windows Form Designer generated code
 
@@ -37,6 +37,9 @@
             PeopleIncomeToolStripMenuItem = new ToolStripMenuItem();
             PeopleExpenseToolStripMenuItem = new ToolStripMenuItem();
             отчетыToolStripMenuItem = new ToolStripMenuItem();
+            DirectoryReportToolStripMenuItem = new ToolStripMenuItem();
+            moneyReportToolStripMenuItem = new ToolStripMenuItem();
+            expensePeopleReportToolStripMenuItem = new ToolStripMenuItem();
             menuStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -102,9 +105,34 @@
             // 
             // отчетыToolStripMenuItem
             // 
+            отчетыToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { DirectoryReportToolStripMenuItem, moneyReportToolStripMenuItem, expensePeopleReportToolStripMenuItem });
             отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
             отчетыToolStripMenuItem.Size = new Size(73, 24);
             отчетыToolStripMenuItem.Text = "Отчеты";
+            // 
+            // DirectoryReportToolStripMenuItem
+            // 
+            DirectoryReportToolStripMenuItem.Name = "DirectoryReportToolStripMenuItem";
+            DirectoryReportToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.W;
+            DirectoryReportToolStripMenuItem.Size = new Size(350, 26);
+            DirectoryReportToolStripMenuItem.Text = "Документ со справочниками";
+            DirectoryReportToolStripMenuItem.Click += DirectoryReportToolStripMenuItem_Click;
+            // 
+            // moneyReportToolStripMenuItem
+            // 
+            moneyReportToolStripMenuItem.Name = "moneyReportToolStripMenuItem";
+            moneyReportToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.E;
+            moneyReportToolStripMenuItem.Size = new Size(350, 26);
+            moneyReportToolStripMenuItem.Text = "Движение денег";
+            moneyReportToolStripMenuItem.Click += MoneyReportToolStripMenuItem_Click;
+            // 
+            // expensePeopleReportToolStripMenuItem
+            // 
+            expensePeopleReportToolStripMenuItem.Name = "expensePeopleReportToolStripMenuItem";
+            expensePeopleReportToolStripMenuItem.ShortcutKeys = Keys.Control | Keys.P;
+            expensePeopleReportToolStripMenuItem.Size = new Size(350, 26);
+            expensePeopleReportToolStripMenuItem.Text = "Траты людей";
+            expensePeopleReportToolStripMenuItem.Click += ExpensePeopleReportToolStripMenuItem_Click;
             // 
             // FormFamilyBudget
             // 
@@ -128,13 +156,16 @@
         #endregion
 
         private MenuStrip menuStrip;
-    private ToolStripMenuItem справочникиToolStripMenuItem;
-    private ToolStripMenuItem PeopleToolStripMenuItem;
-    private ToolStripMenuItem IncomeToolStripMenuItem;
-    private ToolStripMenuItem ExpenseToolStripMenuItem;
-    private ToolStripMenuItem операцииToolStripMenuItem;
-    private ToolStripMenuItem отчетыToolStripMenuItem;
-    private ToolStripMenuItem PeopleIncomeToolStripMenuItem;
-    private ToolStripMenuItem PeopleExpenseToolStripMenuItem;
-}
+        private ToolStripMenuItem справочникиToolStripMenuItem;
+        private ToolStripMenuItem PeopleToolStripMenuItem;
+        private ToolStripMenuItem IncomeToolStripMenuItem;
+        private ToolStripMenuItem ExpenseToolStripMenuItem;
+        private ToolStripMenuItem операцииToolStripMenuItem;
+        private ToolStripMenuItem отчетыToolStripMenuItem;
+        private ToolStripMenuItem PeopleIncomeToolStripMenuItem;
+        private ToolStripMenuItem PeopleExpenseToolStripMenuItem;
+        private ToolStripMenuItem DirectoryReportToolStripMenuItem;
+        private ToolStripMenuItem moneyReportToolStripMenuItem;
+        private ToolStripMenuItem expensePeopleReportToolStripMenuItem;
+    }
 }

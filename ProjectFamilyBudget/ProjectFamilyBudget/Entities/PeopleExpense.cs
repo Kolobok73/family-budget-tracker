@@ -22,4 +22,14 @@ public class PeopleExpense
             ExpensePeopleExpenses = expensePeopleExpenses
         };
     }
+    public static PeopleExpense CreateOperation(TempExpensePeopleExpense tempExpensePeopleExpense, IEnumerable<ExpensePeopleExpense> expensePeopleExpenses)
+    {
+        return new PeopleExpense
+        {
+            Id = tempExpensePeopleExpense.Id,
+            PeopleId = tempExpensePeopleExpense.PeopleId,
+            DataReciept = tempExpensePeopleExpense.DataReciept,
+            ExpensePeopleExpenses = expensePeopleExpenses
+        };
+    }
 }

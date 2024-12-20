@@ -94,11 +94,12 @@ public class PeopleIncomeRepository : IPeopleIncome
         try
         {
             using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-            var querySelect = "SELECT * FROM PeopleIncome";
-            var peopleIncomes = connection.Query<PeopleIncome>(querySelect);
-            _logger.LogDebug("Полученные объекты: {json}",
-            JsonConvert.SerializeObject(peopleIncomes));
-            return peopleIncomes;
+            var querySelect = @"SELECT pi.*, ipi.IncomeId, ipi.Sum FROM PeopleIncome pi
+                             INNER JOIN IncomePeopleIncome ipi on ipi.PeopleIncomeId = pi.Id";
+            var peopleIncomes = connection.Query<TempIncomePeopleIncome>(querySelect);
+            _logger.LogDebug("Полученные объекты: {json}", JsonConvert.SerializeObject(peopleIncomes));
+            return peopleIncomes.GroupBy(x => x.Id, y => y, (key, value) => PeopleIncome.CreateOperation(value.First(), 
+                value.Select(z => IncomePeopleIncome.CreateElement(0, z.IncomeId, z.Sum)))).ToList();
         }
         catch (Exception ex)
         {

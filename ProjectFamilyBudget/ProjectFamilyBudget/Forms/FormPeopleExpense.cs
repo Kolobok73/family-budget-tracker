@@ -62,8 +62,8 @@ namespace ProjectFamilyBudget.Forms
                 list.Add(ExpensePeopleExpense.CreateElement(0, Convert.ToInt32(row.Cells["ColumnExpense"].Value)
                     , Convert.ToInt32(row.Cells["ColumnSum"].Value)));
             }
-            return list;
-
+            return list.GroupBy(x => x.ExpenseId, x => x.Sum, (id, counts) =>
+                ExpensePeopleExpense.CreateElement(0, id, counts.Sum())).ToList();
         }
     }
 }

@@ -23,4 +23,14 @@ public class PeopleIncome
             IncomePeopleIncomes = incomePeopleIncomes
         };
     }
+    public static PeopleIncome CreateOperation(TempIncomePeopleIncome tempIncomePeopleIncome, IEnumerable<IncomePeopleIncome> incomePeopleIncomes)
+    {
+        return new PeopleIncome
+        {
+            Id = tempIncomePeopleIncome.Id,
+            PeopleId = tempIncomePeopleIncome.PeopleId,
+            DataReciept = tempIncomePeopleIncome.DataReciept,
+            IncomePeopleIncomes = incomePeopleIncomes
+        };
+    }
 }
