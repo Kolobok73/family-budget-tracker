@@ -21,7 +21,7 @@ namespace ProjectFamilyBudget.Forms
             _peopleEpxense = peopleEpxense ??
                 throw new ArgumentNullException(nameof(peopleEpxense));
             comboBoxPeople.DataSource = people.ReadPeople();
-            comboBoxPeople.DisplayMember = "Name";
+            comboBoxPeople.DisplayMember = "FullName";
             comboBoxPeople.ValueMember = "Id";
 
             ColumnExpense.DataSource = expense.ReadExpense();

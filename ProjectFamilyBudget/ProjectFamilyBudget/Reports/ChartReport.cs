@@ -25,8 +25,8 @@ public class ChartReport
         {
             new PdfBuilder(filePath)
                 .AddHeader("Траты людей")
-                .AddPieChart("Виды трат", GetData(expenseId, dateTime))
-                .Build();
+                .AddPieChart($"Траты за {dateTime:dd MMMM yyyy}", GetData(expenseId, dateTime))
+                .Build();   
             return true;
         }
         catch (Exception ex)
@@ -38,14 +38,13 @@ public class ChartReport
     private List<(string Caption, double Value)> GetData(int expenseId, DateTime dateTime)
     {
         return _peopleExpense
-            .ReadPeopleExpense()
-            .Where(x => x.DataReciept.Date == dateTime.Date)
-            .GroupBy(x => x.PeopleId, (key, group) => new 
+            .ReadPeopleExpense(dateForm: dateTime.Date, dateTo: dateTime.Date.AddDays(1),expenseId: expenseId)
+            .GroupBy(x => x.PeopleName, (key, group) => new 
             {
-                Id = key, 
+                PeopleName = key, 
                 Count = group.Sum(x => x.ExpensePeopleExpenses.FirstOrDefault(y => y.ExpenseId == expenseId)?.Sum ?? 0) 
             })
-            .Select(x => (x.Id.ToString(), (double)x.Count))
+            .Select(x => (x.PeopleName, (double)x.Count))
             .ToList();
     }
 }

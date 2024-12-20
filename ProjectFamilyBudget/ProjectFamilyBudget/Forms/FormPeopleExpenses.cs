@@ -76,7 +76,13 @@ namespace ProjectFamilyBudget.Forms
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void LoadList() => dataGridViewData.DataSource = _peopleExpense.ReadPeopleExpense();
+        private void LoadList()
+        {
+            dataGridViewData.DataSource = _peopleExpense.ReadPeopleExpense();
+            dataGridViewData.Columns["Id"].Visible = false;
+            dataGridViewData.Columns["DataReciept"].DefaultCellStyle.Format = "dd MMMM yyyy";
+        }
+
         private bool TryGetIdentifierFromSelectedRow(out int id)
         {
             id = 0;

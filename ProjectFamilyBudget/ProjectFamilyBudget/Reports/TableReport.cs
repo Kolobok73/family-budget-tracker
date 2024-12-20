@@ -26,7 +26,7 @@ public class TableReport
         {
             new ExcelBuilder(filePath)
                 .AddHeader("Сводка по движению денег", 0, 4)
-                .AddParagraph("за период", 0)
+                .AddParagraph($"за период с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}",0)
                 .AddTable([15, 10, 15, 15], GetData(incomeId, expenseId, startDate, endDate))
                 .Build();
             return true;
@@ -40,21 +40,22 @@ public class TableReport
     private List<string[]> GetData(int incomeId,int expenseId, DateTime startDate, DateTime endDate)
     {
         var data = _peopleIncomeRepository
-            .ReadPeopleIncome()
-            .Where(x => x.DataReciept >= startDate && x.DataReciept <= endDate && x.IncomePeopleIncomes.Any(y => y.IncomeId == incomeId))
-            .Select(x => new { x.PeopleId, Date = x.DataReciept, CountIn = x.IncomePeopleIncomes.FirstOrDefault(y => y.IncomeId == incomeId)?.Sum, CountOut = (int?)null })
+            .ReadPeopleIncome(dateForm: startDate, dateTo: endDate, incomeId: incomeId)
+            .Select(x => new { x.PeopleName, Date = x.DataReciept, 
+                CountIn = x.IncomePeopleIncomes.FirstOrDefault(y => y.IncomeId == incomeId)?.Sum, CountOut = (int?)null })
             .Union(
-                _peopleExpenseRepository
-                .ReadPeopleExpense()
-                .Where(x => x.DataReciept >= startDate && x.DataReciept <= endDate && x.ExpensePeopleExpenses.Any(y => y.ExpenseId == expenseId))
-                .Select(x => new { x.PeopleId, Date = x.DataReciept, CountIn = (int?)null, CountOut = x.ExpensePeopleExpenses.FirstOrDefault(y => y.ExpenseId == expenseId)?.Sum }))
-            .OrderBy(x => x.Date);
+                _peopleExpenseRepository                
+                .ReadPeopleExpense(dateForm: startDate, dateTo: endDate, expenseId: expenseId)
+                .Select(x => new { x.PeopleName, Date = x.DataReciept, CountIn = (int?)null, 
+                    CountOut = x.ExpensePeopleExpenses.FirstOrDefault(y => y.ExpenseId == expenseId)?.Sum }))
+            .OrderBy(x => x.Date); 
         return
             new List<string[]>() { item }
-            .Union(data.Select(x => new string[] {x.PeopleId.ToString(), x.Date.ToString(), x.CountIn?.ToString() ?? string.Empty,x.CountOut?.ToString() ?? string.Empty }))
             .Union(
-                [[ "Всего", "", data.Sum(x => x.CountIn ?? 0).ToString(), data.Sum(x => x.CountOut ?? 0).ToString() ]]
-            )
+                data.Select(x => new string[] {x.PeopleName, x.Date.ToString("dd.MM.yyyy"), x.CountIn?.ToString("N0") ?? string.Empty,
+                x.CountOut?.ToString("N0") ?? string.Empty }))
+            .Union(
+                [[ "Всего", "", data.Sum(x => x.CountIn ?? 0).ToString("N0"), data.Sum(x => x.CountOut ?? 0).ToString("N0") ]])
             .ToList();
     }
 }

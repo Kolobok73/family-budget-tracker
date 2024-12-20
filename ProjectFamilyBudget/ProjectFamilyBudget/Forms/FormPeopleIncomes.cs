@@ -74,7 +74,13 @@ namespace ProjectFamilyBudget.Forms
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void LoadList() => dataGridViewData.DataSource = _peopleIncome.ReadPeopleIncome();
+        private void LoadList()
+        {
+            dataGridViewData.DataSource = _peopleIncome.ReadPeopleIncome();
+            dataGridViewData.Columns["Id"].Visible = false;
+            dataGridViewData.Columns["DataReciept"].DefaultCellStyle.Format = "dd MMMM yyyy";
+        }
+
         private bool TryGetIdentifierFromSelectedRow(out int id)
         {
             id = 0;

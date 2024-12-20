@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Windows.Forms;
+using System.Windows.Forms; 
 using Unity;
 
 namespace ProjectFamilyBudget.Repositories.Implementations;
@@ -93,13 +93,58 @@ public class PeopleIncomeRepository : IPeopleIncome
         _logger.LogInformation("Получение всех объектов");
         try
         {
+            var builder = new QueryBuilder();
+            if (dateForm.HasValue)
+            {
+                builder.AddCondition("pi.DataReciept >= @dateForm");
+            }
+            if (dateTo.HasValue)
+            {
+                builder.AddCondition("pi.DataReciept <= @dateTo");
+            }
+            if (peopleId.HasValue)
+            {
+                builder.AddCondition("pi.PeopleId = @peopleId");
+            }
+            if (incomeId.HasValue)
+            {
+                builder.AddCondition("ipi.IncomeId = @incomeId");
+            }
             using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-            var querySelect = @"SELECT pi.*, ipi.IncomeId, ipi.Sum FROM PeopleIncome pi
-                             INNER JOIN IncomePeopleIncome ipi on ipi.PeopleIncomeId = pi.Id";
-            var peopleIncomes = connection.Query<TempIncomePeopleIncome>(querySelect);
-            _logger.LogDebug("Полученные объекты: {json}", JsonConvert.SerializeObject(peopleIncomes));
-            return peopleIncomes.GroupBy(x => x.Id, y => y, (key, value) => PeopleIncome.CreateOperation(value.First(), 
-                value.Select(z => IncomePeopleIncome.CreateElement(0, z.IncomeId, z.Sum)))).ToList();
+            var querySelect = $@"SELECT 
+                                    pi.*,
+                                    CONCAT(p.Name, ' ', p.LastName) as PeopleName,
+                                    ipi.IncomeId, 
+                                    ipi.Sum,
+                                    i.Name as IncomeName
+                                FROM PeopleIncome pi
+                                LEFT JOIN People p on p.Id = pi.PeopleId
+                                INNER JOIN IncomePeopleIncome ipi on ipi.PeopleIncomeId = pi.Id
+                                LEFT JOIN Income i on i.Id = ipi.IncomeId
+                                {builder.Build()}";
+            var incomeDict = new Dictionary<int, List<IncomePeopleIncome>>();
+
+            var peopleIncomes = connection.Query<PeopleIncome, IncomePeopleIncome, PeopleIncome>(querySelect,
+                (income, peopleIncomes) =>
+                {
+                    if (!incomeDict.TryGetValue(income.Id, out var ipi))
+                    {
+                        ipi = [];
+                        incomeDict.Add(income.Id, ipi);
+                    }
+
+                    ipi.Add(peopleIncomes);
+                    return income;
+                }, splitOn: "IncomeId", param: new { dateForm, dateTo, peopleId, incomeId });
+            _logger.LogDebug("Полученные объекты: {json}",
+            JsonConvert.SerializeObject(peopleIncomes));
+
+            return incomeDict.Select(x =>
+            {
+                var pi = peopleIncomes.First(y => y.Id == x.Key);
+                pi.SetIncomePeopleIncomes(x.Value);
+                return pi;
+            }).ToArray();
         }
         catch (Exception ex)
         {

@@ -90,14 +90,58 @@ public class PeopleExpenseRepository : IPeopleExpense
         _logger.LogInformation("Получение всех объектов");
         try
         {
+            var builder = new QueryBuilder();
+            if (dateForm.HasValue)
+            {
+                builder.AddCondition("pe.DataReciept >= @dateForm");
+            }
+            if (dateTo.HasValue)
+            {
+                builder.AddCondition("pe.DataReciept <= @dateTo");
+            }
+            if (peopleId.HasValue)
+            {
+                builder.AddCondition("pe.PeopleId = @peopleId");
+            }
+            if (expenseId.HasValue)
+            {
+                builder.AddCondition("epe.ExpenseId = @expenseId");
+            }
             using var connection = new NpgsqlConnection(_connectionString.ConnectionString);
-            var querySelect = @"SELECT pe.*, epe.ExpenseId, epe.Sum FROM PeopleExpense pe
-                            INNER JOIN ExpensePeopleExpense epe on epe.PeopleExpenseId = pe.Id";
-            var peopleExpenses = connection.Query<TempExpensePeopleExpense>(querySelect);
+            var querySelect = $@"SELECT 
+                                    pe.*,
+                                    CONCAT(p.Name, ' ', p.LastName) as PeopleName,
+                                    epe.ExpenseId, 
+                                    epe.Sum,
+                                    e.Name as ExpenseName
+                                FROM PeopleExpense pe
+                                LEFT JOIN People p on p.Id = pe.PeopleId
+                                INNER JOIN ExpensePeopleExpense epe on epe.PeopleExpenseId = pe.Id
+                                LEFT JOIN Expense e on e.Id = epe.ExpenseId
+                                {builder.Build()}";
+            var expenseDict = new Dictionary<int, List<ExpensePeopleExpense>>();
+
+            var peopleExpenses = connection.Query<PeopleExpense, ExpensePeopleExpense, PeopleExpense>(querySelect,
+                (expense, peopleExpenses) =>
+                {
+                    if (!expenseDict.TryGetValue(expense.Id, out var epe))
+                    {
+                        epe = [];
+                        expenseDict.Add(expense.Id, epe);
+                    }
+
+                    epe.Add(peopleExpenses);
+                    return expense;
+                }, splitOn: "ExpenseId", param: new { dateForm, dateTo, peopleId, expenseId });
             _logger.LogDebug("Полученные объекты: {json}",
             JsonConvert.SerializeObject(peopleExpenses));
-            return peopleExpenses.GroupBy(x => x.Id, y => y, (key, value) => PeopleExpense.CreateOperation(value.First(),
-                value.Select(z => ExpensePeopleExpense.CreateElement(0, z.ExpenseId, z.Sum)))).ToList();
+
+            return expenseDict.Select(x =>
+            {
+                var pe = peopleExpenses.First(y => y.Id == x.Key);
+                pe.SetExpensePeopleExpenses(x.Value);
+                return pe;
+            }).ToArray();
         }
         catch (Exception ex)
         {
