@@ -1,34 +1,54 @@
-using Unity;
-using Unity.Lifetime; // Для управления временем жизни объектов
-using ProjectFamilyBudget.Repositories; // Пространство имен для репозиториев
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using ProjectFamilyBudget.Repositories;
 using ProjectFamilyBudget.Repositories.Implementations;
-using ProjectFamilyBudget; // Пространство имен для реализаций репозиториев
+using Serilog;
+using Unity;
+using Unity.Microsoft.Logging;
 
-internal static class Program
+namespace ProjectFamilyBudget
 {
-    /// <summary>
-    /// The main entry point for the application.
-    /// </summary>
-    [STAThread]
-    static void Main()
+    internal static class Program
     {
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
-        ApplicationConfiguration.Initialize();
-        Application.Run(CreateContainer().Resolve<FormFamilyBudget>());
+        /// <summary>
+        ///  The main entry point for the application.
+        /// </summary>
+        [STAThread]
+        static void Main()
+        {
+            // To customize application configuration such as set high DPI settings or default font,
+            // see https://aka.ms/applicationconfiguration.
+            ApplicationConfiguration.Initialize();
+            Application.Run(CreateContainer().Resolve<FormFamilyBudget>());
 
-    }
+        }
 
-    private static IUnityContainer CreateContainer()
-    {
-        var container = new UnityContainer();
+        private static IUnityContainer CreateContainer()
+        {
+            var container = new UnityContainer();
+            container.AddExtension(new LoggingExtension(CreateLoggerFactory()));
 
-        container.RegisterType<IPeople, PeopleRepository>(new TransientLifetimeManager());
-        container.RegisterType<IIncome, IncomeRepository>(new TransientLifetimeManager());
-        container.RegisterType<IExpense, ExpenseRepository>(new TransientLifetimeManager());
-        container.RegisterType<IPeopleIncome, PeopleIncomeRepository>(new TransientLifetimeManager());
-        container.RegisterType<IPeopleExpense, PeopleExpenseRepository>(new TransientLifetimeManager());
+            container.RegisterType<IPeople, PeopleRepository>();
+            container.RegisterType<IIncome, IncomeRepository>();
+            container.RegisterType<IExpense, ExpenseRepository>();
+            container.RegisterType<IPeopleIncome, PeopleIncomeRepository>();
+            container.RegisterType<IPeopleExpense, PeopleExpenseRepository>();
 
-        return container;
+            container.RegisterType<IConnectionString, ConnectionString>();
+
+
+            return container;
+        }
+        private static LoggerFactory CreateLoggerFactory()
+        {
+            var loggerFactory = new LoggerFactory();
+            loggerFactory.AddSerilog(new LoggerConfiguration()
+                .ReadFrom.Configuration(new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build())
+                .CreateLogger());
+            return loggerFactory;
+        }
     }
 }

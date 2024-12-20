@@ -43,20 +43,18 @@
             panel1.Controls.Add(buttonEdit);
             panel1.Controls.Add(buttonAdd);
             panel1.Dock = DockStyle.Right;
-            panel1.Location = new Point(696, 0);
-            panel1.Margin = new Padding(3, 4, 3, 4);
+            panel1.Location = new Point(609, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(218, 600);
+            panel1.Size = new Size(191, 450);
             panel1.TabIndex = 0;
             // 
             // buttonCansel
             // 
             buttonCansel.BackgroundImage = Properties.Resources.minus;
             buttonCansel.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonCansel.Location = new Point(47, 333);
-            buttonCansel.Margin = new Padding(3, 4, 3, 4);
+            buttonCansel.Location = new Point(41, 250);
             buttonCansel.Name = "buttonCansel";
-            buttonCansel.Size = new Size(126, 85);
+            buttonCansel.Size = new Size(110, 64);
             buttonCansel.TabIndex = 2;
             buttonCansel.UseVisualStyleBackColor = true;
             buttonCansel.Click += buttonCansel_Click;
@@ -65,10 +63,9 @@
             // 
             buttonEdit.BackgroundImage = Properties.Resources.pen;
             buttonEdit.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonEdit.Location = new Point(47, 181);
-            buttonEdit.Margin = new Padding(3, 4, 3, 4);
+            buttonEdit.Location = new Point(41, 136);
             buttonEdit.Name = "buttonEdit";
-            buttonEdit.Size = new Size(126, 85);
+            buttonEdit.Size = new Size(110, 64);
             buttonEdit.TabIndex = 1;
             buttonEdit.UseVisualStyleBackColor = true;
             buttonEdit.Click += buttonEdit_Click;
@@ -77,10 +74,9 @@
             // 
             buttonAdd.BackgroundImage = Properties.Resources.plus;
             buttonAdd.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonAdd.Location = new Point(47, 40);
-            buttonAdd.Margin = new Padding(3, 4, 3, 4);
+            buttonAdd.Location = new Point(41, 30);
             buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(126, 85);
+            buttonAdd.Size = new Size(110, 64);
             buttonAdd.TabIndex = 0;
             buttonAdd.UseVisualStyleBackColor = true;
             buttonAdd.Click += buttonAdd_Click;
@@ -95,23 +91,21 @@
             dataGridViewData.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewData.Dock = DockStyle.Fill;
             dataGridViewData.Location = new Point(0, 0);
-            dataGridViewData.Margin = new Padding(3, 4, 3, 4);
             dataGridViewData.MultiSelect = false;
             dataGridViewData.Name = "dataGridViewData";
             dataGridViewData.ReadOnly = true;
             dataGridViewData.RowHeadersVisible = false;
-            dataGridViewData.RowHeadersWidth = 51;
-            dataGridViewData.Size = new Size(696, 600);
+            dataGridViewData.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewData.Size = new Size(609, 450);
             dataGridViewData.TabIndex = 1;
             // 
             // FormPeoples
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(914, 600);
+            ClientSize = new Size(800, 450);
             Controls.Add(dataGridViewData);
             Controls.Add(panel1);
-            Margin = new Padding(3, 4, 3, 4);
             Name = "FormPeoples";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Люди";

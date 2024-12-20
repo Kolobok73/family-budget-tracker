@@ -37,8 +37,8 @@
             ColumnSum = new DataGridViewTextBoxColumn();
             buttonSave = new Button();
             buttonCansel = new Button();
-            dateTimePicker = new DateTimePicker();
             label3 = new Label();
+            dateTimePicker = new DateTimePicker();
             groupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -129,14 +129,6 @@
             buttonCansel.UseVisualStyleBackColor = true;
             buttonCansel.Click += buttonCansel_Click;
             // 
-            // dateTimePicker
-            // 
-            dateTimePicker.Enabled = false;
-            dateTimePicker.Location = new Point(127, 62);
-            dateTimePicker.Name = "dateTimePicker";
-            dateTimePicker.Size = new Size(216, 23);
-            dateTimePicker.TabIndex = 6;
-            // 
             // label3
             // 
             label3.AutoSize = true;
@@ -145,6 +137,13 @@
             label3.Size = new Size(32, 15);
             label3.TabIndex = 7;
             label3.Text = "Дата";
+            // 
+            // dateTimePicker
+            // 
+            dateTimePicker.Location = new Point(127, 62);
+            dateTimePicker.Name = "dateTimePicker";
+            dateTimePicker.Size = new Size(216, 23);
+            dateTimePicker.TabIndex = 6;
             // 
             // FormPeopleIncome
             // 
@@ -179,7 +178,7 @@
         private Button buttonCansel;
         private DataGridViewComboBoxColumn ColumnIncome;
         private DataGridViewTextBoxColumn ColumnSum;
-        private DateTimePicker dateTimePicker;
         private Label label3;
+        private DateTimePicker dateTimePicker;
     }
 }

@@ -8,16 +8,16 @@ namespace ProjectFamilyBudget.Entities;
 
 public class IncomePeopleIncome
 {
-    public int Id { get; private set; }
+    public int PeopleIncomeId { get; private set; }
     public int IncomeId { get; private set; }
     public int Sum { get; private set; }
-    public static IncomePeopleIncome CreateElement(int id, int incomeId, int sum)
+    public static IncomePeopleIncome CreateElement(int peopleIncomeId,int incomeId, int sum)
     {
         return new IncomePeopleIncome
         {
-            Id = id,
+            PeopleIncomeId = peopleIncomeId,
             IncomeId = incomeId,
-            Sum = sum
+            Sum = sum 
         };
     }
 }

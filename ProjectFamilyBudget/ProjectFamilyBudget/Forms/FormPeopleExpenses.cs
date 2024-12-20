@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ProjectFamilyBudget.Entities;
+using ProjectFamilyBudget.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ProjectFamilyBudget.Repositories;
+using System.Xml.Linq;
 using Unity;
 
 namespace ProjectFamilyBudget.Forms
@@ -74,7 +76,7 @@ namespace ProjectFamilyBudget.Forms
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private void LoadList() => dataGridViewData.DataSource = _peopleExpense.ReadPeopleExpense;
+        private void LoadList() => dataGridViewData.DataSource = _peopleExpense.ReadPeopleExpense();
         private bool TryGetIdentifierFromSelectedRow(out int id)
         {
             id = 0;

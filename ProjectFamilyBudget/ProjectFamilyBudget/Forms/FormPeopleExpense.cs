@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ProjectFamilyBudget.Entities;
+using ProjectFamilyBudget.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,8 +9,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ProjectFamilyBudget.Entities;
-using ProjectFamilyBudget.Repositories;
 
 namespace ProjectFamilyBudget.Forms
 {
@@ -39,7 +39,7 @@ namespace ProjectFamilyBudget.Forms
                 {
                     throw new Exception("Имеются незаполненные поля");
                 }
-                _peopleEpxense.CreatePeopleExpense(PeopleExpense.CreateOperation(0, (int)comboBoxPeople.SelectedValue!,
+                _peopleEpxense.CreatePeopleExpense(PeopleExpense.CreateOperation(0, (int)comboBoxPeople.SelectedValue!, dateTimePicker.Value,
                     CreateListPeopleExpenseFromDataGrid()));
                 Close();
             }

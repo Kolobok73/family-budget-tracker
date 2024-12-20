@@ -30,14 +30,14 @@
         {
             label1 = new Label();
             comboBoxPeople = new ComboBox();
-            label3 = new Label();
-            dateTimePicker = new DateTimePicker();
             groupBox = new GroupBox();
             dataGridView = new DataGridView();
             ColumnExpense = new DataGridViewComboBoxColumn();
             ColumnSum = new DataGridViewTextBoxColumn();
             buttonSave = new Button();
             buttonCansel = new Button();
+            label3 = new Label();
+            dateTimePicker = new DateTimePicker();
             groupBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             SuspendLayout();
@@ -59,23 +59,6 @@
             comboBoxPeople.Name = "comboBoxPeople";
             comboBoxPeople.Size = new Size(212, 23);
             comboBoxPeople.TabIndex = 3;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(57, 70);
-            label3.Name = "label3";
-            label3.Size = new Size(32, 15);
-            label3.TabIndex = 8;
-            label3.Text = "Дата";
-            // 
-            // dateTimePicker
-            // 
-            dateTimePicker.Enabled = false;
-            dateTimePicker.Location = new Point(140, 64);
-            dateTimePicker.Name = "dateTimePicker";
-            dateTimePicker.Size = new Size(212, 23);
-            dateTimePicker.TabIndex = 9;
             // 
             // groupBox
             // 
@@ -135,6 +118,22 @@
             buttonCansel.UseVisualStyleBackColor = true;
             buttonCansel.Click += buttonCansel_Click;
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(57, 70);
+            label3.Name = "label3";
+            label3.Size = new Size(32, 15);
+            label3.TabIndex = 8;
+            label3.Text = "Дата";
+            // 
+            // dateTimePicker
+            // 
+            dateTimePicker.Location = new Point(140, 64);
+            dateTimePicker.Name = "dateTimePicker";
+            dateTimePicker.Size = new Size(212, 23);
+            dateTimePicker.TabIndex = 9;
+            // 
             // FormPeopleExpense
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -160,13 +159,13 @@
 
         private Label label1;
         private ComboBox comboBoxPeople;
-        private Label label3;
-        private DateTimePicker dateTimePicker;
         private GroupBox groupBox;
         private DataGridView dataGridView;
         private DataGridViewComboBoxColumn ColumnExpense;
         private DataGridViewTextBoxColumn ColumnSum;
         private Button buttonSave;
         private Button buttonCansel;
+        private Label label3;
+        private DateTimePicker dateTimePicker;
     }
 }
